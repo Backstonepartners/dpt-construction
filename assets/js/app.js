@@ -4,16 +4,10 @@
   var $ = function(s,c){return (c||document).querySelector(s);};
   var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion:reduce)").matches;
-  var IMG = "assets/img/spaces/";
   var journeyST = null;
 
   /* year */
   var yr = $("#yr"); if(yr) yr.textContent = new Date().getFullYear();
-
-  /* bind panel images */
-  $$(".panel__img[data-img]").forEach(function(el){
-    el.style.backgroundImage = "url('"+IMG+el.getAttribute("data-img")+".webp')";
-  });
 
   /* preloader */
   var pre = $("#pre");
@@ -77,63 +71,57 @@
     });
   } else { $$(".reveal").forEach(function(el){ el.classList.add("in"); }); }
 
-  /* ---------- horizontal journey ---------- */
-  var journey = $(".journey"), track = $("#track");
-  var tabs = $$("#jtabs button"), jbar = $("#jbar"), jnow = $("#jnow");
-  var titlePanels = $$(".panel--title", track);
+  /* ---------- journey: centered scenes (ICG-style) ---------- */
+  var journey = $(".journey"), stage = $("#stage");
+  var svcs = $$(".svc", journey), tabs = $$("#jtabs button");
+  var jbar = $("#jbar"), jnow = $("#jnow");
+  var prevLabel = $("#jprevlabel"), nextLabel = $("#jnextlabel");
+  var prevBtn = $("#jprev"), nextBtn = $("#jnext");
+  var NAMES = ["Kitchens","Bathrooms","Bedrooms & living","Restorations"];
+  var N = svcs.length, cur = -1;
 
   function setActive(i){
-    if(i<0) i=0; if(i>tabs.length-1) i=tabs.length-1;
+    if(!N) return;
+    i = ((i % N) + N) % N;
+    if(i === cur) return;
+    cur = i;
+    svcs.forEach(function(s,k){ s.classList.toggle("is-active", k===i); });
     tabs.forEach(function(t,k){ t.classList.toggle("on", k===i); });
     if(jnow) jnow.textContent = ("0"+(i+1)).slice(-2);
+    if(prevLabel) prevLabel.textContent = NAMES[((i-1)%N+N)%N];
+    if(nextLabel) nextLabel.textContent = NAMES[(i+1)%N];
   }
+  setActive(0);
 
-  var canAnimate = !reduce && window.gsap && window.ScrollTrigger && journey && track;
+  var canAnimate = !reduce && window.gsap && window.ScrollTrigger && journey && stage && N > 1 && window.innerWidth > 760;
 
   if(canAnimate){
     gsap.registerPlugin(ScrollTrigger);
     if(lenis) lenis.on("scroll", ScrollTrigger.update);
 
-    var getDist = function(){ return Math.max(0, track.scrollWidth - window.innerWidth); };
-
-    var hTween = gsap.to(track, {
-      x: function(){ return -getDist(); },
-      ease: "none",
-      scrollTrigger: {
-        trigger: journey,
-        start: "top top",
-        end: function(){ return "+=" + getDist(); },
-        pin: true, scrub: 1, invalidateOnRefresh: true,
-        onUpdate: function(self){ if(jbar) jbar.style.transform = "scaleX("+self.progress+")"; }
+    var st = ScrollTrigger.create({
+      trigger: journey,
+      start: "top top",
+      end: function(){ return "+=" + Math.round(window.innerHeight * N * 0.85); },
+      pin: true,
+      pinSpacing: true,
+      invalidateOnRefresh: true,
+      snap: { snapTo: 1/(N-1), duration: {min:0.15, max:0.5}, ease: "power1.inOut" },
+      onUpdate: function(self){
+        if(jbar) jbar.style.transform = "scaleX(" + Math.max(0.08, self.progress) + ")";
+        setActive(Math.round(self.progress * (N-1)));
       }
     });
-    var st = hTween.scrollTrigger; journeyST = st;
+    journeyST = st;
 
-    /* active tab per service */
-    titlePanels.forEach(function(p, i){
-      ScrollTrigger.create({
-        trigger: p, containerAnimation: hTween,
-        start: "left 55%",
-        onEnter: function(){ setActive(i); },
-        onLeaveBack: function(){ setActive(i-1); }
-      });
-    });
-
-    /* subtle parallax on each image */
-    $$(".panel--img .panel__img").forEach(function(im){
-      gsap.fromTo(im, { scale:1.14 }, { scale:1, ease:"none",
-        scrollTrigger:{ trigger: im.closest(".panel--img"), containerAnimation: hTween,
-          start:"left right", end:"right left", scrub:true } });
-    });
-
-    /* tab click -> scroll to that service */
-    tabs.forEach(function(btn, i){
-      btn.addEventListener("click", function(){
-        var p = titlePanels[i]; if(!p) return;
-        var x = Math.min(Math.max(0, p.offsetLeft - window.innerWidth*0.08), getDist());
-        scrollTo(st.start + x);
-      });
-    });
+    function jumpTo(i){
+      i = ((i % N) + N) % N;
+      var frac = i/(N-1);
+      scrollTo(st.start + frac * (st.end - st.start));
+    }
+    tabs.forEach(function(btn, i){ btn.addEventListener("click", function(){ jumpTo(i); }); });
+    if(prevBtn) prevBtn.addEventListener("click", function(){ jumpTo(cur-1); });
+    if(nextBtn) nextBtn.addEventListener("click", function(){ jumpTo(cur+1); });
 
     /* hero image settle */
     var hv = $(".hero__visual img");
@@ -141,12 +129,12 @@
 
     ScrollTrigger.refresh();
   } else {
-    /* fallback: static horizontal strip */
+    /* fallback: all scenes stacked (reduced motion / mobile / no gsap) */
     if(journey) journey.classList.add("is-static");
     tabs.forEach(function(btn, i){
       btn.addEventListener("click", function(){
         setActive(i);
-        var p = titlePanels[i]; if(p) p.scrollIntoView({ behavior:"smooth", inline:"start", block:"nearest" });
+        var p = svcs[i]; if(p) (lenis ? lenis.scrollTo(p,{offset:-70}) : p.scrollIntoView({ behavior:"smooth", block:"start" }));
       });
     });
   }
