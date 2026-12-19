@@ -65,11 +65,11 @@
       var name = form.querySelector("#n");
       var phone = form.querySelector("#p");
       if (!name.value.trim() || !phone.value.trim()) {
-        if (note) { note.style.color = "#E9643B"; note.textContent = "Please add your name and a phone number."; }
+        if (note) { note.style.color = "#3B6EF5"; note.textContent = "Please add your name and a phone number."; }
         return;
       }
       if (note) {
-        note.style.color = "#E9643B";
+        note.style.color = "#3B6EF5";
         note.textContent = "Thanks, " + name.value.trim().split(" ")[0] + ". We'll call you shortly at " + phone.value.trim() + ".";
       }
       form.reset();
