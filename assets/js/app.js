@@ -71,42 +71,79 @@
     });
   } else { $$(".reveal").forEach(function(el){ el.classList.add("in"); }); }
 
-  /* ---------- journey: centered scenes (ICG-style) ---------- */
-  var journey = $(".journey"), stage = $("#stage");
+  /* ---------- journey: one connected showroom (camera pan + zoom) ---------- */
+  var journey = $(".journey");
+  var showroom = $("#showroom"), camimg = $("#camimg");
   var svcs = $$(".svc", journey), tabs = $$("#jtabs button");
   var jbar = $("#jbar"), jnow = $("#jnow");
   var prevLabel = $("#jprevlabel"), nextLabel = $("#jnextlabel");
   var prevBtn = $("#jprev"), nextBtn = $("#jnext");
   var NAMES = ["Kitchens","Bathrooms","Bedrooms & living","Restorations"];
+  // zone centres within the showroom image (fraction of rendered picture) + zoom
+  var ZONES = [
+    { fx:0.165, fy:0.46, s:1.95 },  // kitchen (left)
+    { fx:0.405, fy:0.52, s:1.95 },  // bathroom
+    { fx:0.610, fy:0.55, s:1.95 },  // bedroom & living
+    { fx:0.845, fy:0.52, s:1.95 }   // restoration (right)
+  ];
   var N = svcs.length, cur = -1;
 
-  function setActive(i){
+  function frame(i, instant){
+    if(!camimg || !showroom || !camimg.naturalWidth) return;
+    var z = ZONES[i] || ZONES[0];
+    var sw = showroom.clientWidth, sh = showroom.clientHeight;
+    var NR = camimg.naturalWidth / camimg.naturalHeight, SR = sw / sh, rw, rh;
+    // object-fit: cover — rendered picture always covers the stage
+    if(SR >= NR){ rw = sw; rh = sw / NR; } else { rh = sh; rw = rh * NR; }
+    var tx = -(z.fx - 0.5) * rw * z.s;
+    var ty = -(z.fy - 0.5) * rh * z.s;
+    // clamp so the picture never exposes a gap at the edges
+    var halfW = rw * z.s / 2, halfH = rh * z.s / 2;
+    var txMax = halfW - sw / 2, tyMax = halfH - sh / 2;
+    if(tx > txMax) tx = txMax; else if(tx < -txMax) tx = -txMax;
+    if(ty > tyMax) ty = tyMax; else if(ty < -tyMax) ty = -tyMax;
+    if(window.gsap){
+      gsap.to(camimg, { x:tx, y:ty, scale:z.s, duration: instant?0:0.95, ease:"power3.out", overwrite:"auto" });
+    } else {
+      camimg.style.transform = "translate("+tx+"px,"+ty+"px) scale("+z.s+")";
+    }
+  }
+
+  function setActive(i, instant){
     if(!N) return;
     i = ((i % N) + N) % N;
-    if(i === cur) return;
+    var changed = (i !== cur);
     cur = i;
-    svcs.forEach(function(s,k){ s.classList.toggle("is-active", k===i); });
-    tabs.forEach(function(t,k){ t.classList.toggle("on", k===i); });
-    if(jnow) jnow.textContent = ("0"+(i+1)).slice(-2);
-    if(prevLabel) prevLabel.textContent = NAMES[((i-1)%N+N)%N];
-    if(nextLabel) nextLabel.textContent = NAMES[(i+1)%N];
+    if(changed){
+      svcs.forEach(function(s,k){ s.classList.toggle("is-active", k===i); });
+      tabs.forEach(function(t,k){ t.classList.toggle("on", k===i); });
+      if(jnow) jnow.textContent = ("0"+(i+1)).slice(-2);
+      if(prevLabel) prevLabel.textContent = NAMES[((i-1)%N+N)%N];
+      if(nextLabel) nextLabel.textContent = NAMES[(i+1)%N];
+    }
+    frame(i, instant);
   }
-  setActive(0);
 
-  var canAnimate = !reduce && window.gsap && window.ScrollTrigger && journey && stage && N > 1 && window.innerWidth > 760;
+  var canAnimate = !reduce && window.gsap && window.ScrollTrigger && journey && showroom && N > 1 && window.innerWidth > 760;
 
   if(canAnimate){
     gsap.registerPlugin(ScrollTrigger);
     if(lenis) lenis.on("scroll", ScrollTrigger.update);
 
+    // make sure first frame is correct once the image is ready
+    function initFrame(){ cur = -1; setActive(0, true); ScrollTrigger.refresh(); }
+    if(camimg.complete && camimg.naturalWidth){ initFrame(); }
+    else { camimg.addEventListener("load", initFrame); }
+
     var st = ScrollTrigger.create({
       trigger: journey,
       start: "top top",
-      end: function(){ return "+=" + Math.round(window.innerHeight * N * 0.85); },
+      end: function(){ return "+=" + Math.round(window.innerHeight * N * 0.9); },
       pin: true,
       pinSpacing: true,
       invalidateOnRefresh: true,
-      snap: { snapTo: 1/(N-1), duration: {min:0.15, max:0.5}, ease: "power1.inOut" },
+      snap: { snapTo: 1/(N-1), duration: {min:0.2, max:0.6}, ease: "power1.inOut" },
+      onRefresh: function(){ frame(cur<0?0:cur, true); },
       onUpdate: function(self){
         if(jbar) jbar.style.transform = "scaleX(" + Math.max(0.08, self.progress) + ")";
         setActive(Math.round(self.progress * (N-1)));
@@ -126,15 +163,16 @@
     /* hero image settle */
     var hv = $(".hero__visual img");
     if(hv){ gsap.fromTo(hv, { scale:1.12 }, { scale:1, duration:1.4, ease:"power3.out" }); }
-
-    ScrollTrigger.refresh();
   } else {
-    /* fallback: all scenes stacked (reduced motion / mobile / no gsap) */
+    /* fallback: whole showroom shown, info blocks stacked (reduced motion / mobile / no gsap) */
     if(journey) journey.classList.add("is-static");
+    cur = 0;
+    svcs.forEach(function(s,k){ s.classList.toggle("is-active", k===0); });
     tabs.forEach(function(btn, i){
+      btn.classList.toggle("on", i===0);
       btn.addEventListener("click", function(){
-        setActive(i);
-        var p = svcs[i]; if(p) (lenis ? lenis.scrollTo(p,{offset:-70}) : p.scrollIntoView({ behavior:"smooth", block:"start" }));
+        var p = svcs[i]; if(p){ cur=i; svcs.forEach(function(s,k){ s.classList.toggle("is-active", k===i); }); tabs.forEach(function(t,k){ t.classList.toggle("on", k===i); });
+          (lenis ? lenis.scrollTo(p,{offset:-70}) : p.scrollIntoView({ behavior:"smooth", block:"start" })); }
       });
     });
   }

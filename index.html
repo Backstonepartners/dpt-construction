@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" />
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-<link rel="stylesheet" href="assets/css/style.css?v=9" />
+<link rel="stylesheet" href="assets/css/style.css?v=11" />
 </head>
 <body>
 
@@ -90,34 +90,35 @@
   </div>
 </section>
 
-<!-- ===== JOURNEY (centered scenes, ICG-style) ===== -->
+<!-- ===== JOURNEY (one connected showroom) ===== -->
 <section class="journey" id="work">
   <div class="journey__pin">
     <div class="journey__intro">
       <span class="jk">Our work</span>
-      <h2>Step through each space.</h2>
+      <h2>One connected showroom.</h2>
     </div>
 
-    <div class="stage" id="stage">
+    <div class="showroom" id="showroom">
+      <div class="showroom__cam" id="cam">
+        <img id="camimg" src="assets/img/scenes/showroom.webp" alt="One connected isometric model of a DPT home: kitchen, bathroom, bedroom and living, and a room under restoration, all on one floor" />
+      </div>
       <button class="stage__nav stage__nav--prev" id="jprev" type="button" aria-label="Previous space">
         <i class="ph-bold ph-caret-left"></i><span id="jprevlabel">Restorations</span>
       </button>
       <button class="stage__nav stage__nav--next" id="jnext" type="button" aria-label="Next space">
         <i class="ph-bold ph-caret-right"></i><span id="jnextlabel">Bathrooms</span>
       </button>
+    </div>
 
-      <div class="scenes" id="scenes">
+    <div class="svc-bar">
+      <div class="svc-bar__inner" id="svcbar">
 
-        <!-- KITCHENS -->
         <article class="svc is-active" data-i="0">
-          <div class="svc__info">
+          <div class="svc__text">
             <h3>Kitchens</h3>
-            <p>The heart of the home, rebuilt around how you cook and gather.</p>
-            <ul class="svc__points">
-              <li><i class="ph-bold ph-check"></i> Custom cabinetry &amp; islands</li>
-              <li><i class="ph-bold ph-check"></i> Stone &amp; quartz counters</li>
-              <li><i class="ph-bold ph-check"></i> Lighting &amp; appliance integration</li>
-            </ul>
+            <p>The heart of the home, rebuilt around how you cook and gather. Custom cabinetry, stone counters, and lighting that works.</p>
+          </div>
+          <div class="svc__aside">
             <div class="svc__thumbs">
               <img src="assets/img/spaces/kitchen-2.webp" alt="Quartz island kitchen" loading="lazy" width="160" height="120" />
               <img src="assets/img/spaces/kitchen-1.webp" alt="White oak and brass kitchen" loading="lazy" width="160" height="120" />
@@ -125,19 +126,14 @@
             </div>
             <a href="#contact" class="btn btn--blue">Start your kitchen</a>
           </div>
-          <div class="svc__scene"><img src="assets/img/scenes/scene-kitchen.webp" alt="Isometric model of a DPT kitchen remodel" width="1400" height="1400" /></div>
         </article>
 
-        <!-- BATHROOMS -->
         <article class="svc" data-i="1">
-          <div class="svc__info">
+          <div class="svc__text">
             <h3>Bathrooms</h3>
-            <p>Spa-quiet or bright and clean. Tile, stone, and fixtures set to last.</p>
-            <ul class="svc__points">
-              <li><i class="ph-bold ph-check"></i> Walk-in &amp; rainfall showers</li>
-              <li><i class="ph-bold ph-check"></i> Stone &amp; tile work</li>
-              <li><i class="ph-bold ph-check"></i> Vanities &amp; storage</li>
-            </ul>
+            <p>Spa-quiet or bright and clean. Walk-in showers, stone and tile work, and vanities set to last.</p>
+          </div>
+          <div class="svc__aside">
             <div class="svc__thumbs">
               <img src="assets/img/spaces/bath-1.webp" alt="Freestanding stone bath" loading="lazy" width="160" height="120" />
               <img src="assets/img/spaces/bath-2.webp" alt="Walk-in rainfall shower" loading="lazy" width="160" height="120" />
@@ -145,19 +141,14 @@
             </div>
             <a href="#contact" class="btn btn--blue">Start your bathroom</a>
           </div>
-          <div class="svc__scene"><img src="assets/img/scenes/scene-bath.webp" alt="Isometric model of a DPT bathroom remodel" loading="lazy" width="1400" height="1400" /></div>
         </article>
 
-        <!-- BEDROOMS & LIVING -->
         <article class="svc" data-i="2">
-          <div class="svc__info">
+          <div class="svc__text">
             <h3>Bedrooms &amp; living</h3>
-            <p>Feature walls, built-ins, and full-room remodels that change how a space feels.</p>
-            <ul class="svc__points">
-              <li><i class="ph-bold ph-check"></i> Feature walls &amp; millwork</li>
-              <li><i class="ph-bold ph-check"></i> Custom closets &amp; built-ins</li>
-              <li><i class="ph-bold ph-check"></i> Full-room remodels</li>
-            </ul>
+            <p>Feature walls, custom built-ins, and full-room remodels that change how a space feels.</p>
+          </div>
+          <div class="svc__aside">
             <div class="svc__thumbs">
               <img src="assets/img/spaces/bed-2.webp" alt="Living and fireplace wall" loading="lazy" width="160" height="120" />
               <img src="assets/img/spaces/bed-1.webp" alt="Primary bedroom suite" loading="lazy" width="160" height="120" />
@@ -165,19 +156,14 @@
             </div>
             <a href="#contact" class="btn btn--blue">Start your remodel</a>
           </div>
-          <div class="svc__scene"><img src="assets/img/scenes/scene-bed.webp" alt="Isometric model of a DPT bedroom and living remodel" loading="lazy" width="1400" height="1400" /></div>
         </article>
 
-        <!-- RESTORATIONS -->
         <article class="svc" data-i="3">
-          <div class="svc__info">
+          <div class="svc__text">
             <h3>Restorations</h3>
-            <p>When water, fire, or storms hit, the same team restores and rebuilds it better than before.</p>
-            <ul class="svc__points">
-              <li><i class="ph-bold ph-check"></i> Water, fire &amp; mold</li>
-              <li><i class="ph-bold ph-check"></i> Insurance documented</li>
-              <li><i class="ph-bold ph-check"></i> Full reconstruction</li>
-            </ul>
+            <p>When water, fire, or storms hit, the same team documents, restores, and rebuilds it better than before.</p>
+          </div>
+          <div class="svc__aside">
             <div class="svc__thumbs">
               <img src="assets/img/spaces/resto-1.webp" alt="Water damage recovery" loading="lazy" width="160" height="120" />
               <img src="assets/img/spaces/resto-2.webp" alt="Full reconstruction" loading="lazy" width="160" height="120" />
@@ -185,7 +171,6 @@
             </div>
             <a href="tel:+14074665333" class="btn btn--blue">Call for emergencies</a>
           </div>
-          <div class="svc__scene"><img src="assets/img/scenes/scene-resto.webp" alt="Isometric model of a DPT home restoration and reconstruction" loading="lazy" width="1400" height="1400" /></div>
         </article>
 
       </div>
@@ -307,6 +292,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script src="assets/js/app.js?v=7"></script>
+<script src="assets/js/app.js?v=9"></script>
 </body>
 </html>
