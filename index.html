@@ -3,295 +3,234 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>DPT Construction Inc — Remodeling &amp; Restoration | Central Florida</title>
-<meta name="description" content="DPT Construction. Custom kitchens, bathrooms, cabinetry, and full restoration across Orlando and Central Florida. Design and build under one roof." />
+<title>DPT Construction Inc — Remodeling &amp; Restoration | Orlando, Central Florida</title>
+<meta name="description" content="DPT Construction Inc — design-led kitchen, bath and whole-home remodeling, plus 24/7 water, fire and mold restoration across Orlando and Central Florida. One accountable team." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
-<link rel="stylesheet" href="assets/css/style.css?v=13" />
+<link rel="stylesheet" href="assets/css/style.css?v=20" />
 </head>
 <body>
 
-<!-- ===== PRELOADER ===== -->
-<div class="pre" id="pre" aria-hidden="true">
-  <svg viewBox="0 0 120 120" class="pre__mark"><use href="#tribar"/></svg>
-</div>
-
-<!-- ===== SVG DEFS ===== -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-  <linearGradient id="ba" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B74FF"/><stop offset="1" stop-color="#1FC4E6"/></linearGradient>
-  <linearGradient id="bb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2456E8"/><stop offset="1" stop-color="#1B41BE"/></linearGradient>
-  <linearGradient id="bc" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1B41BE"/><stop offset="1" stop-color="#12307F"/></linearGradient>
-  <g id="tribar">
-    <polygon points="60,12 104,88 80,76 60,40" fill="url(#ba)"/>
-    <polygon points="104,88 16,88 40,76 80,76" fill="url(#bc)"/>
-    <polygon points="16,88 60,12 60,40 40,76" fill="url(#bb)"/>
-  </g>
-</defs></svg>
-
 <!-- ===== NAV ===== -->
 <header class="nav" id="nav">
-  <a href="#top" class="brand" aria-label="DPT home">
-    <svg viewBox="0 0 120 120" class="brand__mark"><use href="#tribar"/></svg>
-    <span class="brand__txt"><strong>DPT</strong><em>Construction</em></span>
-  </a>
+  <a class="nav__brand" href="#top" aria-label="DPT Construction home">DPT</a>
   <nav class="nav__links" aria-label="Primary">
     <a href="#work">Work</a>
-    <a href="#process">Process</a>
-    <a href="#why">Why DPT</a>
+    <a href="#studio">Studio</a>
+    <a href="#restoration">Restoration</a>
     <a href="#contact">Contact</a>
   </nav>
-  <div class="nav__cta">
-    <a href="tel:+14074665333" class="btn btn--ghost"><i class="ph-bold ph-phone-call"></i><span>(407) 466-5333</span></a>
-    <a href="#contact" class="btn btn--blue">Get an estimate</a>
+  <div class="nav__right">
+    <a class="nav__phone" href="tel:+14074665333">(407) 466-5333</a>
+    <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
-  <button class="nav__burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
 </header>
 
-<div class="mobilemenu" id="mobilemenu" aria-hidden="true">
+<!-- mobile menu -->
+<div class="menu" id="menu" aria-hidden="true">
   <a href="#work">Work</a>
-  <a href="#process">Process</a>
-  <a href="#why">Why DPT</a>
+  <a href="#studio">Studio</a>
+  <a href="#restoration">Restoration</a>
   <a href="#contact">Contact</a>
-  <a href="tel:+14074665333" class="mobilemenu__call"><i class="ph-bold ph-phone-call"></i> (407) 466-5333</a>
+  <a class="menu__call" href="tel:+14074665333">(407) 466-5333</a>
 </div>
 
 <main id="top">
 
-<!-- ===== HERO ===== -->
-<section class="hero" id="hero">
-  <div class="hero__copy">
-    <p class="hero__eyebrow reveal"><span class="dot"></span> Remodeling &amp; restoration · Orlando, FL</p>
-    <h1 class="hero__title reveal" data-d="1">We build the spaces you <b>live in.</b></h1>
-    <p class="hero__sub reveal" data-d="2">Custom kitchens, bathrooms, cabinetry, and full restorations across Central Florida, designed and built by one team.</p>
-    <div class="hero__cta reveal" data-d="3">
-      <a href="#work" class="btn btn--blue btn--lg">Explore our work</a>
-      <a href="#contact" class="btn btn--line btn--lg">Get an estimate</a>
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero__media">
+      <img src="assets/img/spaces/kitchen-1.webp" alt="A DPT custom kitchen remodel in Orlando" fetchpriority="high" />
     </div>
-    <div class="hero__meta reveal" data-d="3">
-      <div><b>10<span class="pl">+</span></b><span>Years in Central FL</span></div>
-      <div><b>MBE</b><span>Certified contractor</span></div>
-      <div><b>Design<span class="pl">·</span>build</b><span>One accountable team</span></div>
-    </div>
-  </div>
-  <div class="hero__visual reveal" data-d="2">
-    <img src="assets/img/spaces/kitchen-1.webp" alt="Custom kitchen by DPT Construction" width="1200" height="1500" />
-    <span class="hero__tag"><i class="ph-bold ph-seal-check"></i> Design to build, one team</span>
-  </div>
-</section>
-
-<!-- ===== STATEMENT ===== -->
-<section class="statement">
-  <div class="u-max">
-    <p class="statement__k reveal">What we do</p>
-    <h2 class="reveal" data-d="1">One team designs, builds, and restores. <span>The work holds together from the first drawing to the final finish.</span></h2>
-  </div>
-</section>
-
-<!-- ===== JOURNEY (one connected showroom) ===== -->
-<section class="journey" id="work">
-  <div class="journey__pin">
-    <div class="journey__intro">
-      <span class="jk">Our work</span>
-      <h2>One connected showroom.</h2>
-    </div>
-
-    <div class="showroom" id="showroom">
-      <div class="showroom__cam" id="cam">
-        <img id="camimg" src="assets/img/scenes/showroom.webp" alt="One connected isometric model of a DPT home: kitchen, bathroom, bedroom and living, and a room under restoration, all on one floor" />
-      </div>
-      <button class="stage__nav stage__nav--prev" id="jprev" type="button" aria-label="Previous space">
-        <i class="ph-bold ph-caret-left"></i><span id="jprevlabel">Restorations</span>
-      </button>
-      <button class="stage__nav stage__nav--next" id="jnext" type="button" aria-label="Next space">
-        <i class="ph-bold ph-caret-right"></i><span id="jnextlabel">Bathrooms</span>
-      </button>
-    </div>
-
-    <div class="svc-bar">
-      <div class="svc-bar__inner" id="svcbar">
-
-        <article class="svc is-active" data-i="0">
-          <div class="svc__text">
-            <h3>Kitchens</h3>
-            <p>The heart of the home, rebuilt around how you cook and gather. Custom cabinetry, stone counters, and lighting that works.</p>
-          </div>
-          <div class="svc__aside">
-            <div class="svc__thumbs">
-              <img src="assets/img/spaces/kitchen-2.webp" alt="Quartz island kitchen" loading="lazy" width="160" height="120" />
-              <img src="assets/img/spaces/kitchen-1.webp" alt="White oak and brass kitchen" loading="lazy" width="160" height="120" />
-              <img src="assets/img/spaces/kitchen-3.webp" alt="Chef's kitchen" loading="lazy" width="160" height="120" />
-            </div>
-            <a href="#contact" class="btn btn--blue">Start your kitchen</a>
-          </div>
-        </article>
-
-        <article class="svc" data-i="1">
-          <div class="svc__text">
-            <h3>Bathrooms</h3>
-            <p>Spa-quiet or bright and clean. Walk-in showers, stone and tile work, and vanities set to last.</p>
-          </div>
-          <div class="svc__aside">
-            <div class="svc__thumbs">
-              <img src="assets/img/spaces/bath-1.webp" alt="Freestanding stone bath" loading="lazy" width="160" height="120" />
-              <img src="assets/img/spaces/bath-2.webp" alt="Walk-in rainfall shower" loading="lazy" width="160" height="120" />
-              <img src="assets/img/spaces/bath-3.webp" alt="Double-vanity suite" loading="lazy" width="160" height="120" />
-            </div>
-            <a href="#contact" class="btn btn--blue">Start your bathroom</a>
-          </div>
-        </article>
-
-        <article class="svc" data-i="2">
-          <div class="svc__text">
-            <h3>Bedrooms &amp; living</h3>
-            <p>Feature walls, custom built-ins, and full-room remodels that change how a space feels.</p>
-          </div>
-          <div class="svc__aside">
-            <div class="svc__thumbs">
-              <img src="assets/img/spaces/bed-2.webp" alt="Living and fireplace wall" loading="lazy" width="160" height="120" />
-              <img src="assets/img/spaces/bed-1.webp" alt="Primary bedroom suite" loading="lazy" width="160" height="120" />
-              <img src="assets/img/spaces/bed-3.webp" alt="Custom walk-in closet" loading="lazy" width="160" height="120" />
-            </div>
-            <a href="#contact" class="btn btn--blue">Start your remodel</a>
-          </div>
-        </article>
-
-        <article class="svc" data-i="3">
-          <div class="svc__text">
-            <h3>Restorations</h3>
-            <p>When water, fire, or storms hit, the same team documents, restores, and rebuilds it better than before.</p>
-          </div>
-          <div class="svc__aside">
-            <div class="svc__thumbs">
-              <img src="assets/img/spaces/resto-1.webp" alt="Water damage recovery" loading="lazy" width="160" height="120" />
-              <img src="assets/img/spaces/resto-2.webp" alt="Full reconstruction" loading="lazy" width="160" height="120" />
-              <img src="assets/img/spaces/resto-3.webp" alt="Commercial restoration" loading="lazy" width="160" height="120" />
-            </div>
-            <a href="tel:+14074665333" class="btn btn--blue">Call for emergencies</a>
-          </div>
-        </article>
-
+    <div class="hero__in u-max">
+      <div class="hero__kick"><span class="dot"></span>DPT Construction · Orlando, Florida</div>
+      <h1 class="hero__title">Spaces built<br>with intent.</h1>
+      <div class="hero__foot">
+        <p>Design-led remodeling and full restoration across Central Florida. Kitchens, baths, whole homes, and the rebuild after water, fire or storms.</p>
+        <a class="scrollcue" href="#statement">Scroll<span class="scrollcue__line"></span></a>
       </div>
     </div>
+  </section>
 
-    <div class="journey__hud">
-      <div class="jtabs" id="jtabs">
-        <button type="button" data-i="0" class="on">Kitchens</button>
-        <button type="button" data-i="1">Bathrooms</button>
-        <button type="button" data-i="2">Bedrooms &amp; living</button>
-        <button type="button" data-i="3">Restorations</button>
+  <!-- ===== STATEMENT ===== -->
+  <section class="statement" id="statement">
+    <div class="u-max">
+      <p class="reveal">One team holds the whole job. The drawing, the build, and the finish, under a single roof. <em>No handoffs, no surprises, no one pointing fingers.</em></p>
+    </div>
+  </section>
+
+  <!-- ===== WORK ===== -->
+  <section class="work" id="work">
+    <div class="u-max">
+      <div class="work__head">
+        <h2 class="reveal">Selected work</h2>
+        <p class="reveal">A sample of recent projects across Orlando. The same crew runs each one from the first measurement to the final walkthrough.</p>
       </div>
-      <div class="jcount"><b id="jnow">01</b> / 04</div>
-    </div>
-    <div class="journey__bar"><span id="jbar"></span></div>
-  </div>
-</section>
 
-<!-- ===== PROCESS ===== -->
-<section class="process" id="process">
-  <div class="u-max">
-    <div class="sec-head">
-      <p class="k reveal">How it works</p>
-      <h2 class="reveal" data-d="1">From first visit to final walkthrough.</h2>
-      <p class="reveal" data-d="2">One accountable team the whole way, so nothing gets lost between design and build.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><div class="step__n">01</div><h4>Consult &amp; assess</h4><p>We walk the space, learn how you use it, and scope the work with a clear estimate.</p></div>
-      <div class="step reveal" data-d="1"><div class="step__n">02</div><h4>Design &amp; select</h4><p>Layouts, cabinetry, and finishes chosen together so you know exactly what you are getting.</p></div>
-      <div class="step reveal" data-d="2"><div class="step__n">03</div><h4>Build &amp; manage</h4><p>Our crews handle demo, construction, and finishes, with one point of contact throughout.</p></div>
-      <div class="step reveal" data-d="3"><div class="step__n">04</div><h4>Final walkthrough</h4><p>We review every detail with you and do not call it done until you do.</p></div>
-    </div>
-  </div>
-</section>
+      <article class="case reveal">
+        <div class="case__media"><span class="case__n">01</span><img src="assets/img/spaces/kitchen-2.webp" alt="Chef's kitchen with quartz island in Delaney Park" loading="lazy" /></div>
+        <div class="case__body">
+          <span class="case__tag">Kitchen · Delaney Park</span>
+          <h3>A kitchen built around the cook.</h3>
+          <p>Custom cabinetry, a single-slab quartz island, and integrated lighting, planned around how this family actually gathers and cooks.</p>
+          <a class="case__link" href="#contact">Start a kitchen<span>&rarr;</span></a>
+        </div>
+      </article>
 
-<!-- ===== WHY ===== -->
-<section class="why" id="why">
-  <div class="u-max">
-    <div class="why__media reveal"><img src="assets/img/spaces/bed-1.webp" alt="Finished bedroom suite by DPT" width="900" height="1200" /></div>
-    <div class="why__content">
-      <p class="sec-head k reveal">Why DPT</p>
-      <h2 class="reveal" data-d="1">Why owners keep calling us back.</h2>
-      <ul class="why__list">
-        <li class="reveal"><i class="ph-bold ph-check-circle"></i><div><b>Design and build under one roof.</b><span>No handoffs or finger-pointing between designer and contractor.</span></div></li>
-        <li class="reveal" data-d="1"><i class="ph-bold ph-check-circle"></i><div><b>Finishes done right.</b><span>Over a decade of cabinetry, coatings, and detail work across Central Florida.</span></div></li>
-        <li class="reveal" data-d="2"><i class="ph-bold ph-check-circle"></i><div><b>MBE certified, on schedule.</b><span>Reliable, cost-effective, and built to code.</span></div></li>
-        <li class="reveal" data-d="3"><i class="ph-bold ph-check-circle"></i><div><b>We handle insurance.</b><span>For restoration work, we document and scope directly with your adjuster.</span></div></li>
+      <article class="case reveal">
+        <div class="case__media"><span class="case__n">02</span><img src="assets/img/spaces/bath-1.webp" alt="Spa bathroom with freestanding stone tub in Winter Park" loading="lazy" /></div>
+        <div class="case__body">
+          <span class="case__tag">Bathroom · Winter Park</span>
+          <h3>A quiet, spa-grade retreat.</h3>
+          <p>A freestanding stone tub, a walk-in rainfall shower, and tile set to last. Calm materials and precise edges throughout.</p>
+          <a class="case__link" href="#contact">Start a bathroom<span>&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case__media"><span class="case__n">03</span><img src="assets/img/spaces/bed-1.webp" alt="Primary bedroom suite remodel in Lake Nona" loading="lazy" /></div>
+        <div class="case__body">
+          <span class="case__tag">Bedroom &amp; living · Lake Nona</span>
+          <h3>A primary suite that changes the day.</h3>
+          <p>Feature walls, custom built-ins, and a full-room remodel that reshaped how the whole space is used, morning to night.</p>
+          <a class="case__link" href="#contact">Start a remodel<span>&rarr;</span></a>
+        </div>
+      </article>
+
+      <article class="case reveal">
+        <div class="case__media"><span class="case__n">04</span><img src="assets/img/spaces/resto-1.webp" alt="Home restoration and reconstruction in College Park" loading="lazy" /></div>
+        <div class="case__body">
+          <span class="case__tag">Restoration · College Park</span>
+          <h3>Back to better than before.</h3>
+          <p>After the water came through, the same team documented, dried, and rebuilt the space, with the insurance claim handled end to end.</p>
+          <a class="case__link case__link--accent" href="tel:+14074665333">Call for restoration<span>&rarr;</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== CAPABILITIES / STUDIO ===== -->
+  <section class="caps" id="studio">
+    <div class="u-max">
+      <div class="caps__head">
+        <span class="eyebrow reveal">The studio</span>
+        <h2 class="reveal">Design-led, from the first sketch to the last detail.</h2>
+      </div>
+      <ul class="caps__list">
+        <li class="reveal"><span class="caps__k">01</span><b>Kitchens</b><p>Custom cabinetry, stone counters, islands, and the lighting and appliances to match.</p></li>
+        <li class="reveal"><span class="caps__k">02</span><b>Bathrooms</b><p>Walk-in and rainfall showers, stone and tile work, vanities and built-in storage.</p></li>
+        <li class="reveal"><span class="caps__k">03</span><b>Bedrooms &amp; living</b><p>Feature walls, millwork, custom closets, and full-room remodels.</p></li>
+        <li class="reveal"><span class="caps__k">04</span><b>Cabinetry &amp; millwork</b><p>Built-ins, shelving and finish carpentry, made to the room, not ordered off a shelf.</p></li>
+        <li class="reveal"><span class="caps__k">05</span><b>Whole-home remodels</b><p>Multi-room projects planned and sequenced so you keep living in the house.</p></li>
+        <li class="reveal"><span class="caps__k">06</span><b>Restoration</b><p>Water, fire and mold recovery, plus full reconstruction, documented for insurance.</p></li>
       </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ===== QUOTE ===== -->
-<section class="quote">
-  <div class="u-max">
-    <figure class="reveal">
-      <blockquote>"They redid our whole kitchen and the cabinetry is better than anything we were quoted elsewhere. One crew, start to finish, exactly on schedule."</blockquote>
-      <figcaption><b>Marisol Reyes</b> · Homeowner, Winter Park</figcaption>
-    </figure>
-    <p class="qnote">Placeholder testimonial. Replace with a real client quote before launch.</p>
-  </div>
-</section>
+  <!-- ===== PROCESS ===== -->
+  <section class="process">
+    <div class="u-max">
+      <div class="process__head">
+        <span class="eyebrow reveal">How it works</span>
+        <h2 class="reveal">Four steps, one team.</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span class="steps__n">01</span><b>Measure &amp; design</b><p>We walk the space, measure, and draw the plan around how you actually live.</p></li>
+        <li class="reveal"><span class="steps__n">02</span><b>Plan &amp; price</b><p>A clear scope and a fixed, itemized price. You see where every dollar goes.</p></li>
+        <li class="reveal"><span class="steps__n">03</span><b>Build</b><p>One crew, clean site, steady updates. We protect the rest of your home as we go.</p></li>
+        <li class="reveal"><span class="steps__n">04</span><b>Final walkthrough</b><p>We walk it together and don't close out the job until the details are right.</p></li>
+      </ol>
+    </div>
+  </section>
 
-<!-- ===== CONTACT ===== -->
-<section class="contact" id="contact">
-  <div class="u-max">
-    <div class="contact__left">
-      <p class="contact__k reveal">Let's talk</p>
-      <h2 class="reveal" data-d="1">Tell us about your space.</h2>
-      <p class="contact__body reveal" data-d="2">Send the details and we will get back to you fast with next steps and an estimate. For damage emergencies, call any time.</p>
-      <div class="contact__lines reveal" data-d="2">
-        <a href="tel:+14074665333" class="cline"><i class="ph-bold ph-phone-call"></i><div><span>Call or text</span><b>(407) 466-5333</b></div></a>
-        <a href="mailto:h.espitia@dptconstructioninc.com" class="cline"><i class="ph-bold ph-envelope-simple"></i><div><span>Email</span><b>h.espitia@dptconstructioninc.com</b></div></a>
-        <div class="cline"><i class="ph-bold ph-map-pin"></i><div><span>Based in</span><b>Orlando, Central Florida</b></div></div>
+  <!-- ===== PROOF ===== -->
+  <section class="proof">
+    <div class="u-max proof__grid">
+      <figure class="proof__quote reveal">
+        <blockquote>"They designed it, built it, and stood behind it. One number to call the whole way through."</blockquote>
+        <figcaption>Homeowner · Winter Park<span class="proof__ph">Placeholder testimonial — replace with a real client quote.</span></figcaption>
+      </figure>
+      <div class="proof__stats">
+        <div class="reveal"><b>12+</b><span>Years in Central Florida</span></div>
+        <div class="reveal"><b>MBE</b><span>Certified contractor</span></div>
+        <div class="reveal"><b>1</b><span>Accountable team</span></div>
+        <div class="reveal"><b>24/7</b><span>Restoration response</span></div>
       </div>
     </div>
-    <form class="form reveal" data-d="1" id="estimateForm" novalidate>
-      <div class="field"><label for="n">Name</label><input id="n" name="name" type="text" placeholder="Your full name" required /></div>
-      <div class="field"><label for="p">Phone</label><input id="p" name="phone" type="tel" placeholder="(407) 000-0000" required /></div>
-      <div class="field"><label for="e">Email</label><input id="e" name="email" type="email" placeholder="you@email.com" /></div>
-      <div class="field"><label for="s">Project</label>
-        <select id="s" name="service">
-          <option value="">Select one</option>
-          <option>Kitchen remodel</option><option>Bathroom remodel</option><option>Cabinetry &amp; closets</option>
-          <option>Bedroom / living</option><option>Full restoration</option><option>Other</option>
-        </select>
-      </div>
-      <div class="field field--full"><label for="m">Tell us more</label><textarea id="m" name="message" placeholder="What are you looking to build or restore?"></textarea></div>
-      <button type="submit" class="btn btn--blue btn--lg field--full">Request my estimate</button>
-      <p class="formnote" id="formnote" role="status"></p>
-    </form>
-  </div>
-</section>
+  </section>
 
+  <!-- ===== RESTORATION BAND ===== -->
+  <section class="resto" id="restoration">
+    <div class="u-max resto__in">
+      <div class="reveal">
+        <span class="eyebrow eyebrow--light">Emergency restoration</span>
+        <h2>Water, fire or storm damage? The same team rebuilds it.</h2>
+        <p>Fast response across Central Florida, documented for your insurance claim, and finished to the same standard as our remodels.</p>
+      </div>
+      <a class="resto__cta reveal" href="tel:+14074665333">
+        <span>Call 24/7</span>
+        <b>(407) 466-5333</b>
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="u-max contact__grid">
+      <div class="contact__intro reveal">
+        <span class="eyebrow">Start a project</span>
+        <h2>Tell us what you're thinking.</h2>
+        <p>Send a few details and we'll be in touch to set up a visit and an estimate.</p>
+        <div class="contact__direct">
+          <a href="tel:+14074665333">(407) 466-5333</a>
+          <a href="mailto:h.espitia@dptconstructioninc.com">h.espitia@dptconstructioninc.com</a>
+          <span>Orlando · Central Florida</span>
+        </div>
+      </div>
+      <form class="form reveal" id="estimateForm" novalidate>
+        <div class="field"><label for="n">Name</label><input id="n" name="name" type="text" autocomplete="name" placeholder="Your name" /></div>
+        <div class="field"><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel" placeholder="(407) 000-0000" /></div>
+        <div class="field"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" placeholder="you@email.com" /></div>
+        <div class="field"><label for="s">Project</label>
+          <select id="s" name="project">
+            <option value="">Select one</option>
+            <option>Kitchen</option>
+            <option>Bathroom</option>
+            <option>Bedroom &amp; living</option>
+            <option>Whole-home remodel</option>
+            <option>Restoration</option>
+          </select>
+        </div>
+        <div class="field field--full"><label for="m">Details</label><textarea id="m" name="message" rows="3" placeholder="A sentence or two about the space"></textarea></div>
+        <button class="form__btn" type="submit">Request an estimate</button>
+        <p class="form__note" id="formnote" role="status"></p>
+      </form>
+    </div>
+  </section>
 </main>
 
+<!-- ===== FOOTER ===== -->
 <footer class="foot">
-  <div class="u-max">
-    <div class="foot__top">
-      <a href="#top" class="brand">
-        <svg viewBox="0 0 120 120" class="brand__mark"><use href="#tribar"/></svg>
-        <span class="brand__txt"><strong>DPT</strong><em>Construction · Remodeling &amp; Restoration</em></span>
-      </a>
-      <a href="tel:+14074665333" class="btn btn--line btn--lg"><i class="ph-bold ph-phone-call"></i><span>(407) 466-5333</span></a>
+  <div class="u-max foot__in">
+    <div class="foot__brand">DPT<span>Construction Inc</span></div>
+    <div class="foot__col">
+      <a href="#work">Work</a><a href="#studio">Studio</a><a href="#restoration">Restoration</a><a href="#contact">Contact</a>
     </div>
-    <div class="foot__links">
-      <a href="#work">Work</a><a href="#process">Process</a><a href="#why">Why DPT</a><a href="#contact">Contact</a>
+    <div class="foot__col">
+      <a href="tel:+14074665333">(407) 466-5333</a>
+      <a href="mailto:h.espitia@dptconstructioninc.com">h.espitia@dptconstructioninc.com</a>
+      <span>Orlando · Central Florida</span>
     </div>
-    <div class="foot__bottom">
-      <p>© <span id="yr"></span> DPT Construction Inc. Licensed &amp; insured · MBE certified · Orlando, FL.</p>
-      <p>Design, build &amp; restoration.</p>
-    </div>
+    <div class="foot__legal">© <span id="yr"></span> DPT Construction Inc. All rights reserved.</div>
   </div>
 </footer>
 
-<a href="tel:+14074665333" class="fab" aria-label="Call now"><i class="ph-bold ph-phone-call"></i></a>
+<a class="fab" href="tel:+14074665333" aria-label="Call DPT Construction">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
 
-<script>setTimeout(function(){var p=document.getElementById('pre');if(p&&!p.classList.contains('done'))p.classList.add('done');},4000);</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-<script src="assets/js/app.js?v=12"></script>
+<script src="assets/js/app.js?v=20"></script>
 </body>
 </html>

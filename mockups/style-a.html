@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DPT Construction — Style A · El Plano</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Spline+Sans+Mono:wght@400;500;600&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --paper:#F4F5F3; --paper2:#EBEDEA; --ink:#15181B; --ink2:#55595E; --ink3:#8C9096;
+  --line:#CFD3CE; --line2:#BCC1BB; --blue:#1B3A8C; --red:#D6411E;
+  --maxw:1320px; --f-disp:"Archivo",sans-serif; --f-body:"Inter Tight",sans-serif; --f-mono:"Spline Sans Mono",monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-body);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.u-max{max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(20px,4vw,56px)}
+.mono{font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--ink2);text-transform:uppercase}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:40;background:rgba(244,245,243,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top__in{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.brand b{font-family:var(--f-disp);font-weight:800;font-size:20px;letter-spacing:-.02em}
+.brand span{font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+.top nav{display:flex;gap:30px}
+.top nav a{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2)}
+.top nav a:hover{color:var(--ink)}
+.top__call{font-family:var(--f-mono);font-size:12.5px;border:1px solid var(--ink);padding:9px 15px;letter-spacing:.03em}
+.top__call:hover{background:var(--ink);color:var(--paper)}
+
+/* hero */
+.hero{padding-top:clamp(40px,6vw,76px);padding-bottom:clamp(36px,5vw,64px);border-bottom:1px solid var(--line)}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,72px);align-items:end}
+.hero__ey{display:flex;gap:16px;align-items:center;margin-bottom:26px}
+.hero__ey i{width:38px;height:1px;background:var(--ink2);display:inline-block}
+.hero h1{font-family:var(--f-disp);font-weight:700;font-size:clamp(42px,6.3vw,92px);line-height:.96;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero__sub{margin-top:26px;max-width:46ch;font-size:clamp(15px,1.25vw,18px);color:var(--ink2)}
+.hero__act{margin-top:34px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.btn{font-family:var(--f-mono);font-size:13px;letter-spacing:.03em;text-transform:uppercase;padding:14px 22px;border:1px solid var(--ink);transition:.2s}
+.btn--fill{background:var(--ink);color:var(--paper)}
+.btn--fill:hover{background:var(--blue);border-color:var(--blue)}
+.btn--line:hover{background:var(--ink);color:var(--paper)}
+/* hero plate = framed drawing */
+.plate{position:relative;border:1px solid var(--line2);padding:14px;background:var(--paper2)}
+.plate__img{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--ink)}
+.plate__img img{width:100%;height:100%;object-fit:cover}
+.plate__meta{display:flex;justify-content:space-between;padding-top:11px;font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.tick{position:absolute;width:11px;height:11px;border:1px solid var(--red);z-index:3}
+.tick--tl{top:7px;left:7px;border-right:0;border-bottom:0}
+.tick--tr{top:7px;right:7px;border-left:0;border-bottom:0}
+.tick--bl{bottom:7px;left:7px;border-right:0;border-top:0}
+.tick--br{bottom:7px;right:7px;border-left:0;border-top:0}
+.hero__stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(36px,5vw,60px)}
+.stat{background:var(--paper);padding:20px 22px}
+.stat b{font-family:var(--f-disp);font-weight:700;font-size:28px;letter-spacing:-.02em;display:block}
+.stat span{font-family:var(--f-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+
+/* project index */
+.work{padding-block:clamp(56px,7vw,104px)}
+.work__head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:16px;margin-bottom:6px}
+.work__head h2{font-family:var(--f-disp);font-weight:700;font-size:clamp(26px,3.4vw,46px);letter-spacing:-.02em}
+.idx{position:relative}
+.row{display:grid;grid-template-columns:62px 1.7fr 1fr 90px 26px;gap:18px;align-items:center;padding:22px 6px;border-bottom:1px solid var(--line);cursor:pointer;transition:.25s;position:relative;z-index:2}
+.row:hover{padding-left:16px;background:var(--paper2)}
+.row__n{font-family:var(--f-mono);font-size:13px;color:var(--ink3)}
+.row__name{font-family:var(--f-disp);font-weight:600;font-size:clamp(18px,1.9vw,26px);letter-spacing:-.01em}
+.row__type{font-family:var(--f-mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink2)}
+.row__yr{font-family:var(--f-mono);font-size:13px;color:var(--ink2);text-align:right}
+.row__ar{justify-self:end;color:var(--ink3);transition:.25s}
+.row:hover .row__ar{color:var(--red);transform:translateX(3px)}
+/* floating preview */
+.peek{position:fixed;width:300px;aspect-ratio:4/3;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.96);transition:opacity .2s,transform .2s;z-index:60;border:1px solid var(--line2);box-shadow:0 30px 60px rgba(21,24,27,.22)}
+.peek.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.peek img{width:100%;height:100%;object-fit:cover}
+
+footer{border-top:1px solid var(--line);padding-block:40px;margin-top:20px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.foot .mono{font-size:12px}
+
+@media(max-width:860px){
+  .top nav{display:none}
+  .hero__grid{grid-template-columns:1fr;gap:30px}
+  .hero__stats{grid-template-columns:1fr 1fr}
+  .row{grid-template-columns:40px 1fr 24px;gap:12px}
+  .row__type,.row__yr{display:none}
+  .peek{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="u-max top__in">
+  <div class="brand"><b>DPT</b><span>Construction</span></div>
+  <nav><a href="#work">Work</a><a href="#">Process</a><a href="#">Restoration</a><a href="#">Contact</a></nav>
+  <a class="top__call" href="tel:+14074665333">(407) 466-5333</a>
+</div></header>
+
+<main>
+  <section class="hero"><div class="u-max">
+    <div class="hero__grid">
+      <div>
+        <div class="hero__ey"><span class="mono">Design-build · Orlando, FL</span><i></i><span class="mono">Est. Central Florida</span></div>
+        <h1>We draw it,<br>then we <em>build</em><br>it to last.</h1>
+        <p class="hero__sub">Design-led kitchen, bath and whole-home remodeling — and full restoration when water, fire or storms hit. One accountable team, from the first measurement to the last detail.</p>
+        <div class="hero__act">
+          <a class="btn btn--fill" href="#work">View the work</a>
+          <a class="btn btn--line" href="#">Request an estimate</a>
+        </div>
+      </div>
+      <div class="plate">
+        <span class="tick tick--tl"></span><span class="tick tick--tr"></span><span class="tick tick--bl"></span><span class="tick tick--br"></span>
+        <div class="plate__img"><img src="../assets/img/spaces/kitchen-1.webp" alt="DPT custom kitchen" /></div>
+        <div class="plate__meta"><span>Fig. 01 — Baldwin Park kitchen</span><span>Scale 1:1</span></div>
+      </div>
+      <div class="hero__stats">
+        <div class="stat"><b>12+</b><span>Years in Central FL</span></div>
+        <div class="stat"><b>MBE</b><span>Certified contractor</span></div>
+        <div class="stat"><b>1</b><span>Accountable team</span></div>
+        <div class="stat"><b>24/7</b><span>Restoration response</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="work" id="work"><div class="u-max">
+    <div class="work__head">
+      <h2>Project index</h2>
+      <span class="mono">Selected · 2021–2026</span>
+    </div>
+    <div class="idx" id="idx">
+      <a class="row" data-img="../assets/img/spaces/kitchen-1.webp"><span class="row__n">01</span><span class="row__name">Baldwin Park kitchen</span><span class="row__type">Kitchen remodel</span><span class="row__yr">2026</span><span class="row__ar">→</span></a>
+      <a class="row" data-img="../assets/img/spaces/bath-1.webp"><span class="row__n">02</span><span class="row__name">Winter Park spa bath</span><span class="row__type">Bathroom · stone</span><span class="row__yr">2025</span><span class="row__ar">→</span></a>
+      <a class="row" data-img="../assets/img/spaces/bed-1.webp"><span class="row__n">03</span><span class="row__name">Lake Nona primary suite</span><span class="row__type">Bedroom &amp; living</span><span class="row__yr">2025</span><span class="row__ar">→</span></a>
+      <a class="row" data-img="../assets/img/spaces/resto-1.webp"><span class="row__n">04</span><span class="row__name">College Park recovery</span><span class="row__type">Water restoration</span><span class="row__yr">2025</span><span class="row__ar">→</span></a>
+      <a class="row" data-img="../assets/img/spaces/kitchen-2.webp"><span class="row__n">05</span><span class="row__name">Delaney Park chef's kitchen</span><span class="row__type">Kitchen · quartz</span><span class="row__yr">2024</span><span class="row__ar">→</span></a>
+      <a class="row" data-img="../assets/img/spaces/bath-2.webp"><span class="row__n">06</span><span class="row__name">Thornton Park guest bath</span><span class="row__type">Bathroom · tile</span><span class="row__yr">2024</span><span class="row__ar">→</span></a>
+      <a class="row" data-img="../assets/img/spaces/bed-2.webp"><span class="row__n">07</span><span class="row__name">Dr. Phillips living room</span><span class="row__type">Living · millwork</span><span class="row__yr">2024</span><span class="row__ar">→</span></a>
+      <a class="row" data-img="../assets/img/spaces/resto-2.webp"><span class="row__n">08</span><span class="row__name">Conway reconstruction</span><span class="row__type">Fire &amp; rebuild</span><span class="row__yr">2023</span><span class="row__ar">→</span></a>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="u-max foot">
+  <div class="brand"><b>DPT</b><span>Construction</span></div>
+  <span class="mono">Orlando · Central Florida — (407) 466-5333</span>
+</div></footer>
+
+<div class="peek" id="peek"><img id="peekimg" src="" alt="" /></div>
+
+<script>
+var rows=document.querySelectorAll('.row'), peek=document.getElementById('peek'), peekimg=document.getElementById('peekimg');
+rows.forEach(function(r){
+  r.addEventListener('mouseenter',function(){ var src=r.getAttribute('data-img'); if(peekimg.getAttribute('src')!==src)peekimg.src=src; peek.classList.add('on'); });
+  r.addEventListener('mouseleave',function(){ peek.classList.remove('on'); });
+  r.addEventListener('mousemove',function(e){ peek.style.left=e.clientX+'px'; peek.style.top=e.clientY+'px'; });
+});
+</script>
+</body>
+</html>
