@@ -86,42 +86,50 @@
     { fx:0.610, fy:0.55, s:1.95 },  // bedroom & living
     { fx:0.845, fy:0.52, s:1.95 }   // restoration (right)
   ];
-  var N = svcs.length, cur = -1;
+  var N = svcs.length, cur = -1, lastP = 0;
 
-  function frame(i, instant){
+  function clamp(v,lo,hi){ return v<lo?lo:(v>hi?hi:v); }
+  function lerp(a,b,t){ return a + (b-a)*t; }
+
+  // apply the camera for an EXACT scene position (continuous, scrubbed to scroll)
+  function setCam(fx, fy, s){
     if(!camimg || !showroom || !camimg.naturalWidth) return;
-    var z = ZONES[i] || ZONES[0];
     var sw = showroom.clientWidth, sh = showroom.clientHeight;
     var NR = camimg.naturalWidth / camimg.naturalHeight, SR = sw / sh, rw, rh;
     // object-fit: cover — rendered picture always covers the stage
     if(SR >= NR){ rw = sw; rh = sw / NR; } else { rh = sh; rw = rh * NR; }
-    var tx = -(z.fx - 0.5) * rw * z.s;
-    var ty = -(z.fy - 0.5) * rh * z.s;
+    var tx = -(fx - 0.5) * rw * s;
+    var ty = -(fy - 0.5) * rh * s;
     // clamp so the picture never exposes a gap at the edges
-    var halfW = rw * z.s / 2, halfH = rh * z.s / 2;
+    var halfW = rw * s / 2, halfH = rh * s / 2;
     var txMax = halfW - sw / 2, tyMax = halfH - sh / 2;
-    if(tx > txMax) tx = txMax; else if(tx < -txMax) tx = -txMax;
-    if(ty > tyMax) ty = tyMax; else if(ty < -tyMax) ty = -tyMax;
-    if(window.gsap){
-      gsap.to(camimg, { x:tx, y:ty, scale:z.s, duration: instant?0:0.95, ease:"power3.out", overwrite:"auto" });
-    } else {
-      camimg.style.transform = "translate("+tx+"px,"+ty+"px) scale("+z.s+")";
-    }
+    tx = clamp(tx, -txMax, txMax);
+    ty = clamp(ty, -tyMax, tyMax);
+    if(window.gsap){ gsap.set(camimg, { x:tx, y:ty, scale:s }); }
+    else { camimg.style.transform = "translate("+tx+"px,"+ty+"px) scale("+s+")"; }
   }
 
-  function setActive(i, instant){
+  // map a 0..1 scroll progress to a continuous camera position between zones
+  function applyProgress(p){
+    lastP = p;
+    var seg = clamp(p, 0, 1) * (N - 1);
+    var a = Math.floor(seg), b = Math.min(a + 1, N - 1), t = seg - a;
+    var za = ZONES[a], zb = ZONES[b];
+    // ease the blend a touch so each room "settles" before moving on
+    var te = t * t * (3 - 2 * t); // smoothstep
+    setCam(lerp(za.fx, zb.fx, te), lerp(za.fy, zb.fy, te), lerp(za.s, zb.s, te));
+  }
+
+  function setActiveInfo(i){
     if(!N) return;
-    i = ((i % N) + N) % N;
-    var changed = (i !== cur);
+    i = clamp(i, 0, N - 1);
+    if(i === cur) return;
     cur = i;
-    if(changed){
-      svcs.forEach(function(s,k){ s.classList.toggle("is-active", k===i); });
-      tabs.forEach(function(t,k){ t.classList.toggle("on", k===i); });
-      if(jnow) jnow.textContent = ("0"+(i+1)).slice(-2);
-      if(prevLabel) prevLabel.textContent = NAMES[((i-1)%N+N)%N];
-      if(nextLabel) nextLabel.textContent = NAMES[(i+1)%N];
-    }
-    frame(i, instant);
+    svcs.forEach(function(s,k){ s.classList.toggle("is-active", k===i); });
+    tabs.forEach(function(t,k){ t.classList.toggle("on", k===i); });
+    if(jnow) jnow.textContent = ("0"+(i+1)).slice(-2);
+    if(prevLabel) prevLabel.textContent = NAMES[((i-1)%N+N)%N];
+    if(nextLabel) nextLabel.textContent = NAMES[(i+1)%N];
   }
 
   var canAnimate = !reduce && window.gsap && window.ScrollTrigger && journey && showroom && N > 1 && window.innerWidth > 760;
@@ -130,23 +138,26 @@
     gsap.registerPlugin(ScrollTrigger);
     if(lenis) lenis.on("scroll", ScrollTrigger.update);
 
-    // make sure first frame is correct once the image is ready
-    function initFrame(){ cur = -1; setActive(0, true); ScrollTrigger.refresh(); }
+    // make sure the first frame is correct once the image is ready
+    function initFrame(){ applyProgress(lastP); setActiveInfo(Math.round(lastP*(N-1))); ScrollTrigger.refresh(); }
     if(camimg.complete && camimg.naturalWidth){ initFrame(); }
     else { camimg.addEventListener("load", initFrame); }
 
     var st = ScrollTrigger.create({
       trigger: journey,
       start: "top top",
-      end: function(){ return "+=" + Math.round(window.innerHeight * N * 0.9); },
+      end: function(){ return "+=" + Math.round(window.innerHeight * (N - 1) * 1.15); },
       pin: true,
       pinSpacing: true,
       invalidateOnRefresh: true,
-      snap: { snapTo: 1/(N-1), duration: {min:0.2, max:0.6}, ease: "power1.inOut" },
-      onRefresh: function(){ frame(cur<0?0:cur, true); },
+      // scrub while scrolling; gently settle on the nearest room when you stop
+      snap: { snapTo: 1/(N-1), duration: {min:0.25, max:0.7}, delay: 0.08, ease: "power2.inOut" },
+      onRefresh: function(){ applyProgress(lastP); },
       onUpdate: function(self){
-        if(jbar) jbar.style.transform = "scaleX(" + Math.max(0.08, self.progress) + ")";
-        setActive(Math.round(self.progress * (N-1)));
+        var p = self.progress;
+        if(jbar) jbar.style.transform = "scaleX(" + Math.max(0.05, p) + ")";
+        applyProgress(p);                       // continuous camera, scrubbed to scroll
+        setActiveInfo(Math.round(p * (N - 1))); // info swaps at the nearest zone
       }
     });
     journeyST = st;
@@ -154,7 +165,7 @@
     function jumpTo(i){
       i = ((i % N) + N) % N;
       var frac = i/(N-1);
-      scrollTo(st.start + frac * (st.end - st.start));
+      scrollTo(st.start + frac * (st.end - st.start));  // smooth-scrolls, camera travels through
     }
     tabs.forEach(function(btn, i){ btn.addEventListener("click", function(){ jumpTo(i); }); });
     if(prevBtn) prevBtn.addEventListener("click", function(){ jumpTo(cur-1); });
