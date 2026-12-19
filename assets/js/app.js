@@ -79,34 +79,43 @@
   var prevLabel = $("#jprevlabel"), nextLabel = $("#jnextlabel");
   var prevBtn = $("#jprev"), nextBtn = $("#jnext");
   var NAMES = ["Kitchens","Bathrooms","Bedrooms & living","Restorations"];
-  // zone centres within the showroom image (fraction of rendered picture) + zoom
+  // zone centres within the showroom image (fraction of the picture)
   var ZONES = [
-    { fx:0.165, fy:0.46, s:1.95 },  // kitchen (left)
-    { fx:0.405, fy:0.52, s:1.95 },  // bathroom
-    { fx:0.610, fy:0.55, s:1.95 },  // bedroom & living
-    { fx:0.845, fy:0.52, s:1.95 }   // restoration (right)
+    { fx:0.165, fy:0.46 },  // kitchen (left)
+    { fx:0.405, fy:0.52 },  // bathroom
+    { fx:0.610, fy:0.55 },  // bedroom & living
+    { fx:0.845, fy:0.52 }   // restoration (right)
   ];
+  var ZOOM = 1.95;          // how far the camera is pushed in on a room
   var N = svcs.length, cur = -1, lastP = 0;
+  var dw = 0, dh = 0;       // rendered picture size (set by sizeShowroom)
 
   function clamp(v,lo,hi){ return v<lo?lo:(v>hi?hi:v); }
   function lerp(a,b,t){ return a + (b-a)*t; }
 
-  // apply the camera for an EXACT scene position (continuous, scrubbed to scroll)
-  function setCam(fx, fy, s){
+  // size the picture so it covers the stage at the chosen zoom (free to pan, no clipping)
+  function sizeShowroom(){
     if(!camimg || !showroom || !camimg.naturalWidth) return;
     var sw = showroom.clientWidth, sh = showroom.clientHeight;
-    var NR = camimg.naturalWidth / camimg.naturalHeight, SR = sw / sh, rw, rh;
-    // object-fit: cover — rendered picture always covers the stage
-    if(SR >= NR){ rw = sw; rh = sw / NR; } else { rh = sh; rw = rh * NR; }
-    var tx = -(fx - 0.5) * rw * s;
-    var ty = -(fy - 0.5) * rh * s;
-    // clamp so the picture never exposes a gap at the edges
-    var halfW = rw * s / 2, halfH = rh * s / 2;
-    var txMax = halfW - sw / 2, tyMax = halfH - sh / 2;
-    tx = clamp(tx, -txMax, txMax);
-    ty = clamp(ty, -tyMax, tyMax);
-    if(window.gsap){ gsap.set(camimg, { x:tx, y:ty, scale:s }); }
-    else { camimg.style.transform = "translate("+tx+"px,"+ty+"px) scale("+s+")"; }
+    var natW = camimg.naturalWidth, natH = camimg.naturalHeight;
+    var zoom = ZOOM * (sw < 760 ? 1.28 : 1); // tighter framing on phones
+    var cover = Math.max(sw / natW, sh / natH);
+    dw = natW * cover * zoom;
+    dh = natH * cover * zoom;
+    if(window.gsap){ gsap.set(camimg, { width:dw, height:dh }); }
+    else { camimg.style.width = dw + "px"; camimg.style.height = dh + "px"; }
+  }
+
+  // move the camera so (fx,fy) of the picture sits at the stage centre
+  function setCam(fx, fy){
+    if(!dw || !showroom) return;
+    var sw = showroom.clientWidth, sh = showroom.clientHeight;
+    var tx = sw / 2 - fx * dw;
+    var ty = sh / 2 - fy * dh;
+    tx = clamp(tx, sw - dw, 0); // keep the stage fully covered (no gaps)
+    ty = clamp(ty, sh - dh, 0);
+    if(window.gsap){ gsap.set(camimg, { x:tx, y:ty }); }
+    else { camimg.style.transform = "translate("+tx+"px,"+ty+"px)"; }
   }
 
   // map a 0..1 scroll progress to a continuous camera position between zones
@@ -117,7 +126,7 @@
     var za = ZONES[a], zb = ZONES[b];
     // ease the blend a touch so each room "settles" before moving on
     var te = t * t * (3 - 2 * t); // smoothstep
-    setCam(lerp(za.fx, zb.fx, te), lerp(za.fy, zb.fy, te), lerp(za.s, zb.s, te));
+    setCam(lerp(za.fx, zb.fx, te), lerp(za.fy, zb.fy, te));
   }
 
   function setActiveInfo(i){
@@ -132,14 +141,15 @@
     if(nextLabel) nextLabel.textContent = NAMES[(i+1)%N];
   }
 
-  var canAnimate = !reduce && window.gsap && window.ScrollTrigger && journey && showroom && N > 1 && window.innerWidth > 760;
+  // run the scrubbed showroom on phones too (separate sections by scroll)
+  var canAnimate = !reduce && window.gsap && window.ScrollTrigger && journey && showroom && N > 1;
 
   if(canAnimate){
     gsap.registerPlugin(ScrollTrigger);
     if(lenis) lenis.on("scroll", ScrollTrigger.update);
 
     // make sure the first frame is correct once the image is ready
-    function initFrame(){ applyProgress(lastP); setActiveInfo(Math.round(lastP*(N-1))); ScrollTrigger.refresh(); }
+    function initFrame(){ sizeShowroom(); applyProgress(lastP); setActiveInfo(Math.round(lastP*(N-1))); ScrollTrigger.refresh(); }
     if(camimg.complete && camimg.naturalWidth){ initFrame(); }
     else { camimg.addEventListener("load", initFrame); }
 
@@ -152,7 +162,7 @@
       invalidateOnRefresh: true,
       // scrub while scrolling; gently settle on the nearest room when you stop
       snap: { snapTo: 1/(N-1), duration: {min:0.25, max:0.7}, delay: 0.08, ease: "power2.inOut" },
-      onRefresh: function(){ applyProgress(lastP); },
+      onRefresh: function(){ sizeShowroom(); applyProgress(lastP); },
       onUpdate: function(self){
         var p = self.progress;
         if(jbar) jbar.style.transform = "scaleX(" + Math.max(0.05, p) + ")";
